@@ -339,11 +339,24 @@ def reload(module=None):
     return reloaded
 
 
+def _install_embedded_code(addin):
+    """Once, for the core add-in: workbook modules carried inside the workbook file (xloil.embedded_code)."""
+    try:
+        import xloil_core
+        if addin.pathname != xloil_core.core_addin().pathname:
+            return
+        from . import embedded_code
+        embedded_code.install(addin)
+    except Exception as e:
+        log.warn("Embedded workbook code not enabled: %s", e)
+
+
 def _import_and_scan(module_names, addin):
     
     import xloil_core
 
     run_startup_scripts(addin)
+    _install_embedded_code(addin)
 
     def work(target):
         try:
