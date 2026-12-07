@@ -22,6 +22,7 @@ xlOil Python
     Rtd
     Plotting
     SheetControls
+    EmbeddedCode
     DataFeatures
     FunctionsAndMacros
     DeveloperTools

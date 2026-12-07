@@ -4,6 +4,17 @@ Changes in [Esmaeelpour/xloil](https://github.com/Esmaeelpour/xloil) relative to
 upstream [cunnane/xloil](https://github.com/cunnane/xloil). Full documentation is in
 `docs/source/xlOil_Python/NewFeatures.rst` and the pages it links to.
 
+## 0.22.1.post30
+
+- New: a workbook module can travel inside the workbook file, so a workbook with Python code can be sent as one
+  `.xlsx` (`xloil.embedded_code`, docs `EmbeddedCode.rst`). The module and an optional `python_code` package folder
+  are a zip in a custom XML part (`urn:xloil:embedded-python`, SHA-256 checked; Excel keeps custom XML parts when it
+  saves). On open, when no `<name>.py` is beside the workbook, xlOil asks once per code version (Yes / No, remembered
+  in `%LOCALAPPDATA%\xlOil\embedded\trusted.txt`), unpacks it once to `%LOCALAPPDATA%\xlOil\embedded\code\<sha12>`,
+  puts `python_code` on `sys.path` and imports the module linked to the workbook on the loader thread, as for
+  `<name>.py`. `EmbeddedCode=false` in `[xlOil_Python]` or `XLOIL_EMBEDDED_CODE=0` turns it off. Test:
+  `libs/xlOil_Python/Package/tests/test_embedded_code.py` (stub mode). Python only: the post25 binaries are reused.
+
 ## 0.22.1.post29
 
 - Fixed: Excel crashed when it closed if Qt 6 WebEngine (PySide6) had been loaded, with or without a web view shown

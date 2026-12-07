@@ -103,6 +103,10 @@ Feature map
      - Stability and support
      - Policy, tests and CI in this fork
      - :doc:`Stability`
+   * - 21
+     - Workbook module carried inside the workbook file (send one .xlsx)
+     - Embed the module and its package folder in a custom XML part; xlOil asks once and loads it
+     - :doc:`EmbeddedCode`
 
 What already existed upstream
 -----------------------------
@@ -131,7 +135,7 @@ Install the wheel for your Python version from the GitHub release, then:
 
 .. code-block:: bat
 
-    pip install xloil-0.22.1.post29-cp312-cp312-win_amd64.whl
+    pip install xloil-0.22.1.post30-cp312-cp312-win_amd64.whl
     xloil install --load-modules xloil.xloil_ribbon,xloil.plotting,mymodule
 
 A module using several of the new features:
